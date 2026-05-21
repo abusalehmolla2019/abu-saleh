@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Md Shahin Ali — Biomedical Engineer & Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --card: #1c2330;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --accent3: #f78166;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --heading-font: 'Playfair Display', serif;
+      --body-font: 'DM Sans', sans-serif;
+      --mono-font: 'DM Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+
+    .nav-logo {
+      font-family: var(--heading-font);
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--muted);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(88,166,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(88,166,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.25);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-family: var(--mono-font);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.08em;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1.hero-name {
+      font-family: var(--heading-font);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    h1.hero-name span { color: var(--accent); }
+
+    .hero-title {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-title strong { color: var(--accent2); font-weight: 500; }
+
+    .hero-bio {
+      font-size: 0.93rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .hero-quote {
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+    }
+    .btn-primary:hover { background: #79c0ff; transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* ─── PROFILE CARD ─── */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      animation: fadeUp 0.6s 0.2s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--heading-font);
+      font-size: 2.5rem;
+      color: #0d1117;
+      font-weight: 700;
+    }
+
+    .profile-name {
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.2);
+      color: var(--accent);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-family: var(--mono-font);
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-family: var(--mono-font);
+      transition: all 0.2s;
+    }
+
+    .social-icon:hover { border-color: var(--accent); color: var(--accent); background: rgba(88,166,255,0.1); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5rem 2rem; }
+    section:nth-child(even) { background: var(--surface); }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--heading-font);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-divider {
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 3px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── RESEARCH INTERESTS ─── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .interest-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .interest-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .interest-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .interest-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .skill-group-title {
+      font-size: 0.8rem;
+      font-family: var(--mono-font);
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .skill-bar-row {
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-bar-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      animation: barGrow 1.2s ease both;
+      transform-origin: left;
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* ─── EDUCATION ─── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      transform: translateX(-4px);
+    }
+
+    .timeline-year {
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-degree {
+      font-family: var(--heading-font);
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-uni {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-info p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail {
+      font-size: 0.82rem;
+    }
+
+    .contact-detail a { color: var(--accent); text-decoration: none; }
+    .contact-detail a:hover { text-decoration: underline; }
+
+    .contact-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: var(--mono-font);
+    }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .form-row { margin-bottom: 1rem; }
+
+    .form-row label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 0.85rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-row textarea { resize: vertical; min-height: 100px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--accent);
+      color: #0d1117;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--body-font);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-submit:hover { background: #79c0ff; transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .profile-card { order: -1; }
+      .hero-glow { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 62px; left: 0; right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 2rem;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">Md. Shahin Ali</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="home" style="padding:0;">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">PhD Researcher · University of Iowa</div>
+      <h1 class="hero-name">Md. Shahin <span>Ali</span></h1>
+      <p class="hero-title">Graduate Research Assistant &amp; <strong>PhD Candidate</strong> · Biomedical Engineering</p>
+      <p class="hero-bio">
+        Passionate about applying <strong style="color:var(--accent)">Artificial Intelligence</strong> and deep learning to diagnostic medical imaging — uncovering hidden clinical insights, enhancing tissue-based detection, and bridging the gap between AI and clinical practice.
+      </p>
+      <div class="hero-quote">
+        "Machine Intelligence is the last invention that humanity will ever need to make." — Nick Bostrom
+      </div>
+      <div class="hero-links">
+        <a href="mailto:mdshahin-ali@uiowa.edu" class="btn btn-primary">📧 Email Me</a>
+        <a href="https://scholar.google.com/citations?user=R35Lm8YAAAAJ&hl=en" target="_blank" class="btn btn-outline">🎓 Google Scholar</a>
+        <a href="https://www.linkedin.com/in/md-shahin-ali/" target="_blank" class="btn btn-outline">💼 LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1p20rcLRRSMaE7zvTnOP_Yyc5o49WlABc/view" target="_blank" class="btn btn-outline">📄 CV</a>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-avatar">SA</div>
+      <div class="profile-name">Md. Shahin Ali</div>
+      <div class="profile-role">
+        PhD · Graduate Research Assistant<br/>
+        Dept. of Biomedical Engineering<br/>
+        University of Iowa, USA
+      </div>
+      <div class="profile-tags">
+        <span class="tag">AI/ML</span>
+        <span class="tag">Deep Learning</span>
+        <span class="tag">Medical Imaging</span>
+        <span class="tag">Computer Vision</span>
+      </div>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/md-shahin-ali/" target="_blank" class="social-icon" title="LinkedIn">in</a>
+        <a href="https://www.researchgate.net/profile/Md-Ali-177" target="_blank" class="social-icon" title="ResearchGate">RG</a>
+        <a href="https://scholar.google.com/citations?user=R35Lm8YAAAAJ&hl=en" target="_blank" class="social-icon" title="Scholar">GS</a>
+        <a href="https://orcid.org/0000-0003-2564-8746" target="_blank" class="social-icon" title="ORCID">iD</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESEARCH INTERESTS ─── -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">// Research</div>
+    <h2 class="section-title">Research Interests</h2>
+    <div class="section-divider"></div>
+    <div class="interests-grid">
+      <div class="interest-card">
+        <div class="interest-icon">🧠</div>
+        <div class="interest-name">Machine Learning</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">🔬</div>
+        <div class="interest-name">Deep Learning</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">🏥</div>
+        <div class="interest-name">Medical Image Processing</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">📊</div>
+        <div class="interest-name">Data Science & Analytics</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">📡</div>
+        <div class="interest-name">Signal Processing</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">👁️</div>
+        <div class="interest-name">Computer Vision</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">💊</div>
+        <div class="interest-name">Health Informatics</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">🤖</div>
+        <div class="interest-name">AI in Clinical Diagnostics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">// Expertise</div>
+    <h2 class="section-title">Skills & Tools</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Technical Skills</div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Machine Learning</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Deep Learning</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Medical Image Processing</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Signal Processing</span><span>82%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Software</div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>Python / TensorFlow / PyTorch</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>MATLAB</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>LaTeX</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><span>MS Office / Canva</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ─── -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">// Background</div>
+    <h2 class="section-title">Educational Background</h2>
+    <div class="section-divider"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Current</div>
+        <div class="timeline-degree">Doctor of Philosophy (PhD)</div>
+        <div class="timeline-uni">Department of Biomedical Engineering · University of Iowa, Iowa City, Iowa, USA</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent2)"></div>
+        <div class="timeline-year">2021 – 2022</div>
+        <div class="timeline-degree">Master of Science (M.Sc.) in Biomedical Engineering</div>
+        <div class="timeline-uni">Islamic University, Bangladesh</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent3)"></div>
+        <div class="timeline-year">2017 – 2018</div>
+        <div class="timeline-degree">Bachelor of Science (B.Sc.) in Biomedical Engineering</div>
+        <div class="timeline-uni">Islamic University, Bangladesh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">// Contact</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-divider"></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>I'm always open to discussing research collaborations, academic opportunities, or just a friendly chat about AI and medical imaging.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">📧</div>
+          <div>
+            <div class="contact-label">Primary Email</div>
+            <div class="contact-detail"><a href="mailto:mdshahin-ali@uiowa.edu">mdshahin-ali@uiowa.edu</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">📩</div>
+          <div>
+            <div class="contact-label">Personal Email</div>
+            <div class="contact-detail"><a href="mailto:shahinbme.iu@gmail.com">shahinbme.iu@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-detail">Iowa City, Iowa 52242, USA</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon-box">🔗</div>
+          <div>
+            <div class="contact-label">ORCID</div>
+            <div class="contact-detail"><a href="https://orcid.org/0000-0003-2564-8746" target="_blank">0000-0003-2564-8746</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Doe" />
+        </div>
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" placeholder="john@example.com" />
+        </div>
+        <div class="form-row">
+          <label>Message</label>
+          <textarea placeholder="Hello, I'd like to collaborate on..."></textarea>
+        </div>
+        <button class="btn-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>Copyright © 2026, <strong>Md. Shahin Ali</strong> · Department of Biomedical Engineering, University of Iowa</p>
+  <p style="margin-top:0.5rem; font-size:0.72rem;">
+    <a href="https://www.linkedin.com/in/md-shahin-ali/" target="_blank">LinkedIn</a> ·
+    <a href="https://www.researchgate.net/profile/Md-Ali-177" target="_blank">ResearchGate</a> ·
+    <a href="https://scholar.google.com/citations?user=R35Lm8YAAAAJ&hl=en" target="_blank">Google Scholar</a> ·
+    <a href="https://orcid.org/0000-0003-2564-8746" target="_blank">ORCID</a>
+  </p>
+</footer>
+
+</body>
+</html>
